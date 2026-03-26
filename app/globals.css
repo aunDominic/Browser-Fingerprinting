@@ -78,6 +78,42 @@ select {
   letter-spacing: 0.08em;
 }
 
+.viewRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.viewChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--grid-strong);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.viewChip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.viewChip.is-active {
+  color: var(--accent);
+  border-color: rgba(94, 200, 255, 0.45);
+  background: rgba(94, 200, 255, 0.08);
+}
+
 .topbarStats {
   display: grid;
   grid-template-columns: repeat(3, minmax(120px, 1fr));
@@ -119,6 +155,10 @@ select {
   grid-column: span 3;
 }
 
+.span-4 {
+  grid-column: span 4;
+}
+
 .span-5 {
   grid-column: span 5;
 }
@@ -129,6 +169,10 @@ select {
 
 .span-7 {
   grid-column: span 7;
+}
+
+.span-8 {
+  grid-column: span 8;
 }
 
 .microLabel,
@@ -254,6 +298,126 @@ select {
   fill: var(--warning);
 }
 
+.stageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stageCard {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stageHead,
+.probeCardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.canvasStageFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--grid-strong);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(94, 200, 255, 0.025), rgba(94, 200, 255, 0));
+  background-size: 20px 20px, 20px 20px, auto;
+}
+
+.canvasStageOutput {
+  display: block;
+  width: 100%;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.probeOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.probeMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.probeMarker span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 4px;
+  border: 1px solid rgba(240, 180, 76, 0.7);
+  background: rgba(5, 7, 11, 0.92);
+  color: var(--warning);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+}
+
+.commonPixelFrame {
+  margin-top: 12px;
+}
+
+.probeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.probeCard {
+  padding: 12px;
+  border: 1px solid var(--grid-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), var(--panel-alt));
+}
+
+.probeRows {
+  display: grid;
+  gap: 0;
+  margin-top: 10px;
+  border: 1px solid var(--grid);
+}
+
+.probeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--grid);
+  font-size: 0.76rem;
+}
+
+.probeRow:last-child {
+  border-bottom: 0;
+}
+
+.probeRow span {
+  color: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+.probeRow strong {
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.probeRowMode {
+  background: rgba(94, 200, 255, 0.05);
+}
+
+.probeRowMode strong {
+  color: var(--accent);
+}
+
 .emptyState {
   display: flex;
   align-items: center;
@@ -265,9 +429,22 @@ select {
   text-transform: uppercase;
 }
 
+.emptyStateCompact {
+  min-height: 196px;
+}
+
 .ledgerTable {
   margin-top: 12px;
   border: 1px solid var(--grid-strong);
+}
+
+.ledgerTableCompact {
+  margin-bottom: 12px;
+}
+
+.ledgerTableSteps .ledgerHead,
+.ledgerTableSteps .ledgerRow {
+  grid-template-columns: 0.8fr 1.4fr 1.4fr;
 }
 
 .ledgerHead,
@@ -369,11 +546,87 @@ select {
   word-break: break-all;
 }
 
+.sampleLedger {
+  margin-top: 12px;
+  border: 1px solid var(--grid-strong);
+}
+
+.signalStack {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.signalItem,
+.signalCard {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--grid-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), var(--panel-alt));
+}
+
+.signalItemHead {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signalCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.signalValue,
+.signalCardValue,
+.signalNote,
+.signalHash,
+.hashCell {
+  overflow-wrap: anywhere;
+}
+
+.signalValue,
+.signalCardValue {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.signalHash {
+  margin: 10px 0 0;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signalNote {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.ledgerTableSignals .ledgerHead,
+.ledgerTableSignals .ledgerRow {
+  grid-template-columns: 1fr 0.8fr 1fr 2fr;
+}
+
+.ledgerRowWrap span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1080px) {
   .span-3,
+  .span-4,
   .span-5,
   .span-6,
-  .span-7 {
+  .span-7,
+  .span-8 {
     grid-column: span 6;
   }
 
@@ -389,6 +642,12 @@ select {
   .topbarStats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .stageGrid,
+  .probeGrid,
+  .signalCardGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {
@@ -397,9 +656,11 @@ select {
   }
 
   .span-3,
+  .span-4,
   .span-5,
   .span-6,
-  .span-7 {
+  .span-7,
+  .span-8 {
     grid-column: span 1;
   }
 
@@ -415,7 +676,10 @@ select {
   .inlineMeta,
   .subgridMeta,
   .ledgerHead,
-  .ledgerRow {
+  .ledgerRow,
+  .stageHead,
+  .probeCardHead,
+  .probeRow {
     grid-template-columns: 1fr;
   }
 
@@ -429,5 +693,15 @@ select {
   .ledgerHead span:last-child,
   .ledgerRow span:last-child {
     border-bottom: 0;
+  }
+
+  .stageHead,
+  .probeCardHead,
+  .probeRow {
+    display: grid;
+  }
+
+  .canvasStageOutput {
+    height: 96px;
   }
 }
